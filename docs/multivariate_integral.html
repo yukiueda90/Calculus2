@@ -1158,7 +1158,7 @@
                     S = \{\mathbf{x}(u, v) : (u, v)\in D\}
                 \] の面積を 
                 \[
-                    A = \int_S dS = \iint_D ?? ~dudv
+                    A = \iint_S dS = \iint_D ?? ~dudv
                 \] と表したい. 
                 上の積分における被積分関数は, $u$ と $v$ を変数とする微小な面積を表す関数になっているべきである. 
             </p>
@@ -1255,7 +1255,7 @@
                     S = \{\mathbf{x}(u, v) : (u, v)\in D\}
                 \] の面積を 
                 \[
-                    A = \int_S dS = \iint_D |\mathbf{x}_u\times \mathbf{x}_v| ~dudv
+                    A = \iint_S dS = \iint_D |\mathbf{x}_u\times \mathbf{x}_v| ~dudv
                 \] と表すことができる.  
             </p>
 
@@ -1288,7 +1288,7 @@
                     \] である. 
                     適当に記号を取り替えると, 結果的に 
                     \[
-                        A = \int_S~dS = \iint_D \sqrt{(f_x(x, y))^2 + (f_y(x, y))^2 + 1}~dxdy
+                        A = \iint_S~dS = \iint_D \sqrt{(f_x(x, y))^2 + (f_y(x, y))^2 + 1}~dxdy
                     \] が得られる. 
                 </p>
             </div>
@@ -1322,7 +1322,7 @@
                     \] である. 
                     適当に記号を取り替えると, 結果的に 
                     \[
-                        A = \int_S~dS = \iint_{[a, b]\times[0, 2\pi]}|f(r)|\sqrt{1+f'(r)^2}~drd\theta = 2\pi \int_a^b |f(x)|\sqrt{1+f'(x)^2}~dx
+                        A = \iint_S~dS = \iint_{[a, b]\times[0, 2\pi]}|f(r)|\sqrt{1+f'(r)^2}~drd\theta = 2\pi \int_a^b |f(x)|\sqrt{1+f'(x)^2}~dx
                     \] が得られる. 
                 </p>
             </div>
@@ -1335,7 +1335,7 @@
                     S = \{\mathbf{x}(u, v) : (u, v)\in D\}
                 \] の面積は 
                 \[
-                    A = \int_S dS = \iint_D |\mathbf{x}_u\times \mathbf{x}_v| ~dudv
+                    A = \iint_S dS = \iint_D |\mathbf{x}_u\times \mathbf{x}_v| ~dudv
                 \] と計算できる. 
                 特に, 
                 </p>
@@ -1365,20 +1365,38 @@
             </div>
 
             <div class="answer">
-                <p>球面の表面積はさまざまな方法で計算できるが, ここでは上の定理を利用してみよう. 
-                    半径 $R$ の球面は, 
-                    \[
-                        y = f(x) = \sqrt{R^2 - x^2} \quad (-R\le x\le R)
-                    \] を $x$ 軸周りに $1$ 回転させて得られることから, その表面積は 
-                    \[
-                        \begin{array}{rl} 
-                            A &= 2\pi \displaystyle\int_{-R}^R |f(x)|\sqrt{1+f'(x)^2}~dx\cr 
-                            &= 2\pi \displaystyle\int_{-R}^R \sqrt{R^2-x^2}\sqrt{1+\left(\dfrac{-x}{\sqrt{R^2-x^2}}\right)^2}~dx \cr 
-                            &= 2\pi \displaystyle\int_{-R}^R \sqrt{R^2 - x^2 + x^2}~dx \cr 
-                            &= 2\pi R\displaystyle\int_{-R}^R~dx = 4\pi R^2. 
-                        \end{array}
-                    \] 
+                <p>球面の表面積はさまざまな方法で計算できるが, ここでは上の定理を利用してみよう: 
                 </p>
+                <ul>
+                    <li>半径 $R$ の球面の上半分が, 
+                        \[
+                            z = f(x, y) = \sqrt{R^2-x^2-y^2},\qquad (x, y) \in D = \{(x, y)\in\mathbb{R}^2 : x^2+y^2\le R^2\}
+                        \] と表されることを利用するなら, 求める表面積は
+                        \[
+                            \begin{array}{rl} 
+                                A &= 2\displaystyle\iint_D \sqrt{(f_x)^2 + (f_y)^2 + 1}~dxdy \cr 
+                                &= 2\displaystyle\iint_D \dfrac{R}{\sqrt{R^2-x^2-y^2}}~dxdy \cr 
+                                &= 2\displaystyle\iint_{[0, R]\times[0, 2\pi]} \dfrac{R}{\sqrt{R^2-r^2}}r~drd\theta \quad (\because\text{置換積分}) \cr 
+                                &= 4\pi R \displaystyle\int_0^R \dfrac{r}{\sqrt{R^2-r^2}}~dr \cr 
+                                &= 4\pi R \left[-\sqrt{R^2-r^2}\right]_0^R \cr 
+                                &= 4\pi R^2
+                            \end{array}
+                        \] と計算できる (厳密には上の積分は広義積分であるが, ここでは省略する). 
+                    </li>
+                    <li>半径 $R$ の球面は, 
+                        \[
+                            y = f(x) = \sqrt{R^2 - x^2} \quad (-R\le x\le R)
+                        \] を $x$ 軸周りに $1$ 回転させて得られることを利用するなら, 表面積は 
+                        \[
+                            \begin{array}{rl} 
+                                A &= 2\pi \displaystyle\int_{-R}^R |f(x)|\sqrt{1+f'(x)^2}~dx\cr 
+                                &= 2\pi \displaystyle\int_{-R}^R \sqrt{R^2-x^2}\sqrt{1+\left(\dfrac{-x}{\sqrt{R^2-x^2}}\right)^2}~dx \cr 
+                                &= 2\pi \displaystyle\int_{-R}^R \sqrt{R^2 - x^2 + x^2}~dx \cr 
+                                &= 2\pi R\displaystyle\int_{-R}^R~dx = 4\pi R^2. 
+                            \end{array}
+                        \] と計算できる. 
+                    </li>
+                </ul>                    
             </div>
 
             <hr> 
@@ -1425,7 +1443,7 @@
                     S = \{(x, y, z)\in\mathbb{R}^3: x^2 + y^2 + z^2 = R^2,\quad z\ge 0\}
                 \] 上の関数 $f(x, y, z) = z$ に対して, 面積分 
                 \[
-                    \iint_S f(x, y, z) ~ dS 
+                    \iint_S f(x, y, z) ~ dS = \iint_S z ~ dS 
                 \] を計算してみよう. 
                 まず, 曲面 $S$ のパラメータ表示として, ここでは <b>球面座標系</b> を利用する: 半径 $R$ の球体は半径 $r$, 天頂角 $\theta$, 方位角 $\varphi$ を用いて 
                 \[
