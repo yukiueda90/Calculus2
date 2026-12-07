@@ -312,103 +312,7 @@
 
             <hr>
 
-            <p>ベクトル値関数の線積分を用いて表される性質をいくつか述べておこう. 
-                まず, 曲線 
-                \[
-                    C = \{\mathbf{r}(t)\in\mathbb{R}^2: a\le t\le b\}
-                \] に対し, $\mathbf{r}'(t)$ を接ベクトルと呼んでいたが, さらに 
-                \[
-                    \mathbf{t}(\mathbf{r}(t)) = \dfrac{\mathbf{r}'(t)}{|\mathbf{r}'(t)|}
-                \] を <b>単位接ベクトル</b> (<b>unit tangent vector</b>) という (この &quot;単位&quot; という名前は大きさが $1$ のベクトルであることを意味する). 
-                さらに, $\mathbf{n}(t) = -\mathbf{t}^{\perp}$, つまり 
-                \[
-                    \mathbf{t} = \begin{pmatrix} 
-                        t_1 \cr 
-                        t_2
-                    \end{pmatrix} \quad\text{に対し}\quad \mathbf{n} = \begin{pmatrix} 
-                        t_2 \cr 
-                        -t_1 
-                    \end{pmatrix} 
-                \] を <b>単位法線ベクトル</b> (<b>unit normal vector</b>) という. 
-                これらを用いると, ベクトル値関数の線積分に関連して, 以下の等式が成立する: 
-            </p>
-
-            <div class="lemma" id="Lemma_rot">
-                <p>曲線 $C = \{\mathbf{r}(t)\in\mathbb{R}^2 : a\le t\le b\}$ 上のベクトル値関数 
-                    \[
-                        \mathbf{f}(\mathbf{x}) = \begin{pmatrix} 
-                            f_1(x, y) \cr 
-                            f_2(x, y) 
-                        \end{pmatrix}
-                    \] に対して, 
-                    \[
-                        \int_C \mathbf{f}(\mathbf{x})\cdot \mathbf{n}~ds = \int_C \begin{pmatrix} 
-                            -f_2(\mathbf{x}) \cr 
-                            f_1(\mathbf{x}) 
-                        \end{pmatrix}\cdot \mathbf{t} ~ ds = \int_C \begin{pmatrix} 
-                            -f_2(\mathbf{x}) \cr 
-                            f_1(\mathbf{x}) 
-                        \end{pmatrix}\cdot d\mathbf{r} 
-                    \] が成立する. 
-                </p>
-            </div>
-
-            <div class="proof">
-                <p>まず, 
-                    \[
-                        \mathbf{t} = \begin{pmatrix} 
-                            t_1 \cr 
-                            t_2
-                        \end{pmatrix},\quad \mathbf{n} = \begin{pmatrix} 
-                            t_2 \cr 
-                            -t_1 
-                        \end{pmatrix} 
-                    \] とおくと, ベクトルの内積を計算することで
-                    \[
-                        \mathbf{f}(\mathbf{x})\cdot \mathbf{n} = f_1t_2 - f_2t_1 = \begin{pmatrix} 
-                            -f_2(\mathbf{x}) \cr 
-                            f_1(\mathbf{x}) 
-                        \end{pmatrix}\cdot \mathbf{t}
-                    \] を確かめることができるため左側の等号成立は良い. 
-                    あとは, 任意のベクトル値関数 $\widetilde{\mathbf{f}}(\mathbf{x})$ に対し
-                    \[
-                        \begin{array}{rl} 
-                            \displaystyle\int_C \widetilde{\mathbf{f}}(\mathbf{x})\cdot d\mathbf{r} &= \displaystyle\int_a^b \widetilde{\mathbf{f}}(\mathbf{r}(t))\cdot \mathbf{r}'(t) ~dt \cr 
-                            &= \displaystyle\int_a^b \widetilde{\mathbf{f}}(\mathbf{r}(t))\cdot \mathbf{t}(\mathbf{r}(t))~ |\mathbf{r}'(t)|~dt \cr 
-                            &= \displaystyle\int_C \widetilde{\mathbf{f}}(\mathbf{x})\cdot \mathbf{t}(\mathbf{x}) ~ ds
-                        \end{array}
-                    \] が成立することから, 右側の等号が成立することも示される. 
-                </p>
-            </div>
-
-            <p>さて, 以降は閉曲線 $C$ 内部の領域 $D$ を考えることがあるが, そのような場合には閉曲線 $C$ の向きとして, 領域 $D$ の内部が左側にある向きを正とすることにする (逆向きの曲線を考える場合は $-C$ と表記することにする). 
-                例えば, 領域 $D$ に穴が空いていないならば, その境界 $C$ は常に反時計回りに向きづけられていると考えることになる. 
-                なお, このように境界 $C$ の向きを定めた場合, 曲線 $C$ の単位法線ベクトル $\mathbf{n}$ は領域 $D$ の外側を向いていることになるため, 特に <b>外向き単位法線ベクトル</b> (<b>outer unit normal vector</b>) と呼ばれることがある. 
-            </p>
-
-            <div class="resize"><img src='./images/outer_unit_normal_vector-1.png'></div> 
-
-            <p>なお, 上の補題は
-                \[
-                    \int_C\begin{pmatrix} 
-                        f_1(\mathbf{x}) \cr 
-                        f_2(\mathbf{x}) 
-                    \end{pmatrix}\cdot\mathbf{n}~ds = \int_C\begin{pmatrix} 
-                        -f_2(\mathbf{x}) \cr 
-                        f_1(\mathbf{x}) 
-                    \end{pmatrix}\cdot d\mathbf{r} = \int_C -f_2~dx + f_1~dy
-                \] ということを意味しているが, 直感的には 
-                \[
-                    \mathbf{n}~ds = \begin{pmatrix} 
-                        dy \cr  
-                        -dx
-                    \end{pmatrix}
-                \] であると思うことができる. 
-            </p>
-
-            <hr>
-
-            <p>次に述べる <b>グリーンの定理</b> は, 領域境界上でのベクトル値関数の線積分と領域内部での重積分との対応関係を与えるものである. 
+            <p>次に述べる <b>グリーンの定理</b> は, 領域境界上でのベクトル値関数の線積分と領域内部での重積分との対応関係を与えるものであり, ベクトル値関数の線積分の典型的な応用例の一つである. 
                 証明については簡単な場合に限り述べることにする: </p>
 
             <div class="theorem" data-name="グリーンの定理">
@@ -554,7 +458,102 @@
                 特に二重積分 (より一般に重積分) に対する <b>部分積分</b> の公式は, 様々な分野で重要となるものである. 
             </p>
 
-            <p>まずは <a href="#Lemma_rot">4.1 において紹介した補題</a> とグリーンの定理を用いることで, <b>発散定理</b> (<b>ガウスの発散定理</b>) を証明することができる (ついでに <b>発散</b> とは何だったか簡単に振り返っておく):</p> 
+            <p>部分積分について述べる準備として, まずは <b>単位法線ベクトル</b> と関連する線積分について紹介しよう. 
+                まず, 曲線 
+                \[
+                    C = \{\mathbf{r}(t)\in\mathbb{R}^2: a\le t\le b\}
+                \] に対し, $\mathbf{r}'(t)$ を接ベクトルと呼んでいたが, さらに 
+                \[
+                    \mathbf{t}(\mathbf{r}(t)) = \dfrac{\mathbf{r}'(t)}{|\mathbf{r}'(t)|}
+                \] を <b>単位接ベクトル</b> (<b>unit tangent vector</b>) という (この &quot;単位&quot; という名前は大きさが $1$ のベクトルであることを意味する). 
+                さらに, $\mathbf{n}(t) = -\mathbf{t}^{\perp}$, つまり 
+                \[
+                    \mathbf{t} = \begin{pmatrix} 
+                        t_1 \cr 
+                        t_2
+                    \end{pmatrix} \quad\text{に対し}\quad \mathbf{n} = \begin{pmatrix} 
+                        t_2 \cr 
+                        -t_1 
+                    \end{pmatrix} 
+                \] を <b>単位法線ベクトル</b> (<b>unit normal vector</b>) という. 
+                これらを用いると, ベクトル値関数の線積分に関連して, 以下の等式が成立する: 
+            </p>
+
+            <div class="lemma" id="Lemma_rot">
+                <p>曲線 $C = \{\mathbf{r}(t)\in\mathbb{R}^2 : a\le t\le b\}$ 上のベクトル値関数 
+                    \[
+                        \mathbf{f}(\mathbf{x}) = \begin{pmatrix} 
+                            f_1(x, y) \cr 
+                            f_2(x, y) 
+                        \end{pmatrix}
+                    \] に対して, 
+                    \[
+                        \int_C \mathbf{f}(\mathbf{x})\cdot \mathbf{n}~ds = \int_C \begin{pmatrix} 
+                            -f_2(\mathbf{x}) \cr 
+                            f_1(\mathbf{x}) 
+                        \end{pmatrix}\cdot \mathbf{t} ~ ds = \int_C \begin{pmatrix} 
+                            -f_2(\mathbf{x}) \cr 
+                            f_1(\mathbf{x}) 
+                        \end{pmatrix}\cdot d\mathbf{r} 
+                    \] が成立する. 
+                </p>
+            </div>
+
+            <div class="proof">
+                <p>まず, 
+                    \[
+                        \mathbf{t} = \begin{pmatrix} 
+                            t_1 \cr 
+                            t_2
+                        \end{pmatrix},\quad \mathbf{n} = \begin{pmatrix} 
+                            t_2 \cr 
+                            -t_1 
+                        \end{pmatrix} 
+                    \] とおくと, ベクトルの内積を計算することで
+                    \[
+                        \mathbf{f}(\mathbf{x})\cdot \mathbf{n} = f_1t_2 - f_2t_1 = \begin{pmatrix} 
+                            -f_2(\mathbf{x}) \cr 
+                            f_1(\mathbf{x}) 
+                        \end{pmatrix}\cdot \mathbf{t}
+                    \] を確かめることができるため左側の等号成立は良い. 
+                    あとは, 任意のベクトル値関数 $\widetilde{\mathbf{f}}(\mathbf{x})$ に対し
+                    \[
+                        \begin{array}{rl} 
+                            \displaystyle\int_C \widetilde{\mathbf{f}}(\mathbf{x})\cdot d\mathbf{r} &= \displaystyle\int_a^b \widetilde{\mathbf{f}}(\mathbf{r}(t))\cdot \mathbf{r}'(t) ~dt \cr 
+                            &= \displaystyle\int_a^b \widetilde{\mathbf{f}}(\mathbf{r}(t))\cdot \mathbf{t}(\mathbf{r}(t))~ |\mathbf{r}'(t)|~dt \cr 
+                            &= \displaystyle\int_C \widetilde{\mathbf{f}}(\mathbf{x})\cdot \mathbf{t}(\mathbf{x}) ~ ds
+                        \end{array}
+                    \] が成立することから, 右側の等号が成立することも示される. 
+                </p>
+                <p>なお, これにより示された式
+                    \[
+                        \int_C\begin{pmatrix} 
+                            f_1(\mathbf{x}) \cr 
+                            f_2(\mathbf{x}) 
+                        \end{pmatrix}\cdot\mathbf{n}~ds = \int_C\begin{pmatrix} 
+                            -f_2(\mathbf{x}) \cr 
+                            f_1(\mathbf{x}) 
+                        \end{pmatrix}\cdot d\mathbf{r} = \int_C -f_2~dx + f_1~dy
+                    \] から, 直感的には 
+                    \[
+                        \mathbf{n}~ds = \begin{pmatrix} 
+                            dy \cr  
+                            -dx
+                        \end{pmatrix}
+                    \] であると思うことができる. 
+            </p>
+            </div>
+
+            <p>さて, 以降は閉曲線 $C$ 内部の領域 $D$ を考えることがあるが, そのような場合には閉曲線 $C$ の向きとして, 領域 $D$ の内部が左側にある向きを正とすることにする (逆向きの曲線を考える場合は $-C$ と表記することにする). 
+                例えば, 領域 $D$ に穴が空いていないならば, その境界 $C$ は常に反時計回りに向きづけられていると考えることになる. 
+                なお, このように境界 $C$ の向きを定めた場合, 曲線 $C$ の単位法線ベクトル $\mathbf{n}$ は領域 $D$ の外側を向いていることになるため, 特に <b>外向き単位法線ベクトル</b> (<b>outer unit normal vector</b>) と呼ばれることがある. 
+            </p>
+
+            <div class="resize"><img src='./images/outer_unit_normal_vector-1.png'></div> 
+
+            <hr>
+
+            <p>この補題とグリーンの定理を用いることで, <b>発散定理</b> (<b>ガウスの発散定理</b>) を証明することができる (ついでに <b>発散</b> とは何だったか簡単に振り返っておく):</p> 
 
             <div class="definition" data-name="発散">
                 <p>$D\subset\mathbb{R}^n$ 上の $C^1$ 級ベクトル値関数 
@@ -601,7 +600,7 @@
                             \displaystyle\oint_C \mathbf{f}\cdot\mathbf{n}~ds &= \displaystyle\int_C \begin{pmatrix} 
                                 -f_2(\mathbf{x}) \cr 
                                 f_1(\mathbf{x}) 
-                            \end{pmatrix}\cdot d\mathbf{r} \quad (\because \ \text{4.1 の補題}) \cr 
+                            \end{pmatrix}\cdot d\mathbf{r} \quad (\because \ \text{補題}) \cr 
                             &= \displaystyle\iint_D\left(\dfrac{\partial f_1}{\partial x} - \dfrac{\partial (-f_2)}{\partial y}\right)~dxdy \quad (\because\ \text{グリーンの定理}) \cr 
                             &= \displaystyle\iint_D\nabla\cdot\mathbf{f} ~dxdy
                         \end{array}
@@ -653,7 +652,7 @@
                     実際, 発散定理より 
                     \[
                         \dfrac{1}{2}\oint_C \mathbf{x}\cdot\mathbf{n}~ds = \dfrac{1}{2}\iint_D \underbrace{\nabla\cdot\mathbf{x}}_{=2}~dxdy = \iint_D~dxdy = |D| 
-                    \] を確かめることもできるし, また <a href="#Lemma_rot">4.1 の補題</a> や
+                    \] を確かめることもできるし, また <a href="#Lemma_rot">先ほどの補題</a> や
                     \[
                         \mathbf{n}~ds = \begin{pmatrix} 
                             dy \cr 
@@ -913,6 +912,14 @@
                 </p>
             </div>
 
+            <div class="remark">
+                <p>上の定理は, 
+                    \[
+                        \iint_D g(\nabla\cdot\mathbf{f}) ~dxdy = \oint_C g(\mathbf{f}\cdot\mathbf{n})~ds - \iint_D(\nabla g)\cdot\mathbf{f}~dxdy 
+                    \] と表すこともできる. 
+                </p>
+            </div>
+
             <p>二重積分における部分積分も, 具体的な計算への応用というよりは式変形に用いられることが多いように思われる. 
                 この資料でも計算問題などは扱わず, 部分積分による式変形の典型例を紹介することにする: 
             </p>
@@ -941,7 +948,7 @@
                 <p>つまり, 元々の問題
                     \[
                         -\Delta u(\mathbf{x}) = f(\mathbf{x}) 
-                    \] では, $u$ に対する $2$ 階微分に相当する $\Delta u$ が現れているが, これに対応する問題として, 適切な条件を満たす <span class="wave">全ての</span> 関数 $v$ (これを <b>テスト関数</b> と呼ぶことがある) に対し 
+                    \] では, $u$ に対する $2$ 階微分に相当する $\Delta u$ が現れているが, これに対応する問題として, 適切な条件を満たす (特に境界 $C$ 上で $0$ となる) <span class="wave">全ての</span> 関数 $v$ (これを <b>テスト関数</b> と呼ぶことがある) に対し 
                     \[
                         \iint_D (\nabla u)\cdot(\nabla v)~dxdy = \iint_D fv~dxdy 
                     \] を満たす, 境界 $C$ 上で $0$ となる関数 $u$ を求める, という $u$ の $1$ 階微分しか現れない問題を考えることができる. 
@@ -982,8 +989,8 @@
             </div>
 
             <p>微分を含む方程式は <b>微分方程式</b> と総称され, 物理や生物などに観察される様々な現象のメカニズムを数学的に表現する有用なアイデアである. 
-                ただし, 多変数の場合や複雑な領域形状まで考慮すると, 微分方程式の解を手計算で具体的に求めることは現実的ではない. 
-                一方で, 上のように積分を用いた式変形を適切に用いることで, 解の持つ性質を調べることは可能であり, このことは数学に限らず様々な分野において利用される. 
+                ただし, 多変数の場合や複雑な領域形状まで考慮すると, 微分方程式の解を手計算で具体的に求めることは現実的ではない (それが可能なのは特別な状況に限られる). 
+                一方で, 上のように積分を用いた式変形を適切に用いることで, 解の持つ性質を調べたり, 解が満たす (異なる形の) 式を導出することは可能であり, このことは数学に限らず様々な分野において利用される. 
             </p>
 
         </section>
